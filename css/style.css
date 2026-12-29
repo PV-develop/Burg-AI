@@ -444,6 +444,7 @@ font-size .2s cubic-bezier(.4,0,.2,1),transform .2s cubic-bezier(.4,0,.2,1),colo
 .field input:not(:placeholder-shown) ~ .flabel{top:12px;transform:none;font-size:12px;}
 .consent{text-align:center;max-width:780px;margin:0 auto;font-family:var(--disp);font-weight:400;
   font-size:16px;line-height:1.5;color:var(--muted);}
+.consent a{color:var(--muted);text-decoration:underline;}
 
 /* ── BlogCard ── */
 .post{display:flex;flex-direction:column;gap:26px;}
@@ -529,13 +530,15 @@ footer.ft a.fmuted:hover{opacity:.7;}
 
 /* ── Связаться с экспертом (photo + heading + контакты + мессенджеры) ── */
 .expert{background:var(--surface);border-radius:14px;padding:48px;display:flex;gap:56px;align-items:stretch;}
+/* Фото — фоном: images/expert.webp 680×880 (2× блока 340×420), кадрировано
+   под блок; cover с top center срезает снизу ~20px — они уходят под градиент
+   с подписью. Цвет var(--raise) остаётся подложкой, пока картинка грузится */
 .expert .ephoto{width:340px;flex-shrink:0;border-radius:14px;overflow:hidden;position:relative;
-  background:var(--raise);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;
+  background-color:var(--raise);background-image:url(../images/expert.webp);
+  min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;
   padding:28px;background-size:cover;background-position:top center;}
 .expert .ephoto::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,0.72) 100%);}
-.expert .ephoto.ph::after{content:'photo';position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
-  z-index:1;font-family:var(--ui);font-size:13px;letter-spacing:.04em;color:var(--muted);opacity:.5;}
 .expert .ephoto > *{position:relative;z-index:1;}
 .expert .ephoto b{font-family:var(--disp);font-weight:500;font-size:22px;line-height:1.2;color:#fff;}
 .expert .ephoto s{font-family:var(--disp);font-weight:400;font-size:16px;color:rgba(255,255,255,.7);
@@ -576,6 +579,23 @@ footer.ft a.fmuted:hover{opacity:.7;}
 .echeck input[type="checkbox"]:focus-visible{outline:2px solid var(--muted);outline-offset:2px;}
 .echeck .echecktext{font-family:var(--ui);font-weight:400;font-size:13px;line-height:1.45;color:var(--muted);}
 .echeck .echecktext a{color:var(--muted);text-decoration:underline;}
+/* Финальная форма (#audit) — карточка .expert.has-form: заголовок и подзаголовок
+   слева (.ebody), поля справа (.eform). Заголовок крупнее, чем у блока
+   консультации: колонка здесь шире, а форма выше (четыре поля); balance —
+   чтобы «business?» не повисал одиночным словом на второй строке. Вместо
+   чекбокса согласия — текст .consent под кнопкой */
+.expert.audit .ebody{justify-content:center;gap:20px;}
+/* форма четырёхпольная и высокая — колонка шире стандартной .eform (400),
+   иначе между текстом и полями остаётся пустая полоса */
+.expert.audit .eform{width:560px;}
+.expert.audit .etitle{font-size:48px;text-wrap:balance;}
+.expert.audit .esub{margin:0;font-family:var(--disp);font-weight:400;font-size:22px;line-height:1.32;color:var(--body);}
+.audit-form .consent{margin-top:8px;font-size:14px;}
+@media (max-width:779.98px){
+  .expert.audit .etitle{font-size:26px;}
+  .expert.audit .esub{font-size:18px;}
+  .expert.audit .eform{width:auto;}
+}
 
 /* ── Наш подход (2 слоя) — как .layer, с акцентными заголовками и нумерацией ── */
 .approach{display:flex;gap:3px;align-items:stretch;}
@@ -1451,9 +1471,9 @@ footer.ft a.fmuted:hover{opacity:.7;}
 
 /* ── Hero: видеосцена со скрабом (страница index.html) ──
    Секция вне #viewport, поэтому на неё не действует transform-зум сцены.
-   Высота 320vh — это «пробег» скролла, за который проигрывается видео:
-   первые ~1.2 экрана человек стоит, дальше бежит и разбивает лёд. */
-.vhero{position:relative;height:420vh;margin-bottom:30px;background:#0b0b0d;}
+   Высота 320vh — это «пробег» скролла: один экран сцена прилипла, остальные
+   220vh ведут кадр от «человек стоит» до «разбил лёд». */
+.vhero{position:relative;height:320vh;margin-bottom:30px;background:#0b0b0d;}
 .vhero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
   /* фон повторяет студийную подсветку видео, чтобы поля letterbox не отличались от кадра */
@@ -1465,38 +1485,35 @@ footer.ft a.fmuted:hover{opacity:.7;}
 @media (min-aspect-ratio:19/9){
   .vhero-video{object-fit:contain;}
 }
-/* Заголовок с подзаголовком из старого hero, поверх сцены слева.
+/* Заголовок с подзаголовком и кнопкой поверх сцены слева.
    Левый край — на уровне логотипа шапки: .hd-wrap центрируется с
-   max-width:1755px и padding 40px, отсюда формула. Скролл уводит его
-   «вглубь» кадра: perspective+translateZ отдаляют от камеры, прозрачность
-   гаснет — стилями ведёт js/hero-video.js */
-.vhero-copy{position:absolute;z-index:2;
-  left:max(40px, calc((100% - 1755px) / 2 + 40px));top:15%;max-width:620px;
+   max-width:1755px и padding 40px, отсюда формула. Правый край не должен
+   заходить на человека в кадре. В кадре 16:9 его левый край (плащ) —
+   на 44% ширины; когда экран уже 16:9 или ультраширокий (contain), кадр
+   обрезан/ужат по бокам и человек смещается к центру — на 50vw - 10vh.
+   --copy-w — ширина от left до человека минус запас 24px; на широких
+   экранах left растёт и съедает ширину, поэтому он вычитается целиком.
+   Шрифт заголовка ограничен десятой долей --copy-w: «Become visible.»
+   в этом шрифте ≈ 10.6em, иначе на 2560px+ строка рвётся на четыре;
+   пол 25px подобран так, чтобы и в узком окне ~780–900px (ещё десктоп-
+   раскладка) строк осталось три. Итог на десктопе — ровно три строки:
+   «Break the / barriers. / Become visible.». Скролл уводит блок «вглубь»
+   кадра: perspective+translateZ отдаляют от камеры, прозрачность гаснет —
+   стилями ведёт js/hero-video.js */
+.vhero-copy{--copy-w:max(0px, min(44vw, 50vw - 10vh) - max(40px, (100vw - 1755px) / 2 + 40px) - 24px);
+  position:absolute;z-index:2;
+  left:max(40px, calc((100% - 1755px) / 2 + 40px));top:15%;
+  max-width:var(--copy-w);
   pointer-events:none;will-change:transform,opacity;}
 .vhero-title{margin:0;font-family:var(--disp);font-weight:500;
-  font-size:clamp(34px,4.3vw,72px);line-height:1.08;letter-spacing:-0.01em;
+  font-size:clamp(25px, min(3.4vw, calc(var(--copy-w) / 10.8)), 64px);
+  line-height:1.08;letter-spacing:-0.01em;
   color:#fff;text-transform:uppercase;}
 .vhero-sub{margin:14px 0 0;font-family:var(--disp);font-weight:400;
   font-size:clamp(16px,1.55vw,26px);line-height:1.3;color:#F5F5F5;}
-/* Форма из старого hero: часть линейного сценария. Когда скролл вычерпывает
-   видеофазу, всплывает по центру прилипшей сцены и держится, пока секция
-   прилипла (один экран), затем уходит вместе с ней. Скрытая — без событий
-   и невидима, чтобы не ловила клики у скролла */
-.vhero-formwrap{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
-  padding:24px;opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .45s ease, visibility 0s linear .45s;}
-.vhero.form-show .vhero-formwrap{opacity:1;visibility:visible;pointer-events:auto;
-  transition:opacity .45s ease;}
-/* Форма всегда в тёмном оформлении: сцена тёмная в обеих темах,
-   поэтому тёмные значения переменных темы заданы локально */
-.vhero-formwrap{--bg:#121212;--surface:#202020;--raise:#292929;--line:#414141;
-  --head:#F5F5F5;--body:#EEEEEE;--muted:#8A8A8A;--accent:#E01105;--accent-press:#820700;}
-.vhero-formwrap .contact-form{width:min(440px,100%);flex:none;
-  transform:translateY(26px) scale(.96);transition:transform .45s ease;}
-.vhero.form-show .vhero-formwrap .contact-form{transform:none;}
-.vhero-formwrap .heroform{height:auto;max-height:calc(100vh - 48px);overflow:auto;
-  background:rgba(18,19,22,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:inset 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.55);}
+/* Кнопка — единственный кликабельный элемент в .vhero-copy (сам блок
+   pointer-events:none, чтобы не ловить клики у скролла). Ведёт к #audit */
+.vhero-cta{pointer-events:auto;margin-top:32px;}
 .vhero-hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
   display:flex;align-items:center;gap:10px;
   font-family:var(--ui);font-size:13px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
@@ -1523,17 +1540,19 @@ footer.ft a.fmuted:hover{opacity:.7;}
   /* на телефоне кадр и так вертикально шире экрана — cover режет только бока,
      общее правило .vhero-video выше его и покрывает; пробег короче, чтобы
      не крутить впустую */
-  .vhero{height:340vh;}
+  .vhero{height:240vh;}
   .vhero-copy{left:20px;right:20px;top:104px;max-width:none;}
-  .vhero-formwrap{padding:16px;}
+  /* блок тут во всю ширину, формула от человека в кадре не нужна */
+  .vhero-title{font-size:clamp(26px,5vw,34px);}
+  .vhero-cta{margin-top:24px;}
   .vhero-hint{bottom:24px;}
 }
 @media (max-width:600px){
   /* на самых узких экранах заголовок уходит в нижний левый угол сцены;
-     подсказка Scroll остаётся по центру внизу. Перенос строк у заголовка
-     жёсткий (<br> в разметке) — всегда ровно две строки */
+     подсказка Scroll остаётся по центру внизу. Перенос после <br> жёсткий,
+     первая строка на узких дополнительно бьётся на две — 2–3 строки всего */
   .vhero-copy{top:auto;bottom:84px;}
-  .vhero-title{font-size:clamp(24px,9vw,34px);}
+  .vhero-title{font-size:clamp(24px,8vw,34px);}
   .vhero-sub{margin-top:10px;font-size:15px;}
 }
 @media (prefers-reduced-motion:reduce){

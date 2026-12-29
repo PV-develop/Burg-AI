@@ -54,36 +54,20 @@
     </div>
 </header>
 
-<!-- ═════════ 2. Hero вариант 2: видеосцена, скраб по скроллу ═════════
+<!-- ═════════ 2. Hero: видеосцена, скраб по скроллу ═════════
      Лежит вне #viewport: внутри transform-сцены position:sticky не работает.
      Тёмный фон умышленно фиксированный, не из переменных темы: видео снято
-     на тёмном «студийном» фоне и в светлой теме сцена остаётся тёмной. -->
+     на тёмном «студийном» фоне и в светлой теме сцена остаётся тёмной.
+     Формы на первом экране нет: кнопка ведёт к форме в блоке #audit ниже. -->
 <section class="vhero" id="top" aria-label="AI breaks through the ice">
     <div class="vhero-stage">
         <video class="vhero-video" src="videos/hero-run.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
-        <!-- Заголовок из старого hero. При скролле улетает «вглубь» кадра и
+        <!-- Заголовок с кнопкой. При скролле блок улетает «вглубь» кадра и
              растворяется — анимирует js/hero-video.js через инлайновые стили -->
         <div class="vhero-copy">
-            <h1 class="vhero-title">AI Search<br>Optimization</h1>
-            <p class="vhero-sub">Make your business work with AI.</p>
-        </div>
-        <!-- Форма из старого hero. Всплывает по центру, когда видео доходит
-             до последнего кадра; класс form-show на секции вешает скрипт -->
-        <div class="vhero-formwrap">
-            <form class="contact-form" action="" method="post" novalidate>
-            <div class="heroform">
-                <input type="hidden" name="source" value="hero-free-ai-audit" />
-                <h3>Free AI audit</h3>
-                <p class="hfnote">See how AI currently sees your business.</p>
-                <label class="field"><input type="text" name="name" placeholder=" " autocomplete="name" required /><span class="flabel">Your name</span></label>
-                <label class="field"><input type="tel" name="phone" placeholder=" " autocomplete="tel" required /><span class="flabel">Phone number</span></label>
-                <label class="echeck" style="margin-top:8px">
-                    <input type="checkbox" name="consent" value="1" required />
-                    <span class="echecktext">I agree to the processing of my personal data as described in the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-                </label>
-                <button class="btn btn-lg btn-accent btn-block" type="submit" style="margin-top:4px">GET MY FREE AI AUDIT</button>
-            </div>
-            </form>
+            <h1 class="vhero-title">Break the barriers.<br>Become visible.</h1>
+            <p class="vhero-sub">AI Search Optimization for your business.</p>
+            <a class="btn btn-lg btn-accent vhero-cta" href="#audit">GET YOUR FREE AI AUDIT</a>
         </div>
         <div class="vhero-hint" aria-hidden="true">
             <span>Scroll</span>
@@ -248,8 +232,9 @@
     <!-- ═════════ 13. Expert ═════════ -->
     <section class="sec">
         <div class="expert">
-            <!-- TODO: заменить на фото Сергия Мысина — images/expert.webp, 340×440 -->
-            <div class="ephoto ph">
+            <!-- фото: images/expert.webp, 680×880 (2× блока 340×420), кадрировано
+                 под блок; задаётся фоном в css/style.css -->
+            <div class="ephoto">
                 <b>Sergiy Mysin</b>
                 <s>Founder · AI Search Optimization Consultant</s>
             </div>
@@ -268,26 +253,9 @@
         </div>
     </section>
 
-    <!-- ═════════ 14. Consultation CTA ═════════ -->
-    <section class="sec">
-        <div class="expert has-form consult">
-            <div class="ebody">
-                <h2 class="etitle">Get a consultation</h2>
-                <p class="equote">Let’s analyse how AI sees your business and identify the most important opportunities.</p>
-            </div>
-            <form class="contact-form eform" action="" method="post" novalidate>
-                <input type="hidden" name="source" value="consultation-cta" />
-                <label class="field"><input type="text" name="name" placeholder=" " autocomplete="name" required /><span class="flabel">Your name</span></label>
-                <label class="field"><input type="tel" name="phone" placeholder=" " autocomplete="tel" required /><span class="flabel">Phone number</span></label>
-                <label class="field"><input type="email" name="email" placeholder=" " autocomplete="email" /><span class="flabel">E-mail</span></label>
-                <label class="echeck">
-                    <input type="checkbox" name="consent" value="1" required />
-                    <span class="echecktext">I agree to the processing of my personal data as described in the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-                </label>
-                <button class="btn btn-lg btn-accent btn-block" type="submit">GET A FREE AI AUDIT</button>
-            </form>
-        </div>
-    </section>
+    <!-- ═════════ 14. Consultation CTA — убран: его форма с полем «сайт»
+         перенесена в финальный блок #audit (17), чтобы на странице была
+         одна форма ═════════ -->
 
     <!-- ═════════ 15. How it works ═════════ -->
     <section class="sec" id="how">
@@ -317,24 +285,30 @@
         </div>
     </section>
 
-    <!-- ═════════ 17. Final CTA ═════════ -->
+    <!-- ═════════ 17. Final CTA + форма (единственная на странице) ═════════ -->
     <section class="sec" id="audit">
-        <div class="shead mid"><h2 class="sm">What does AI say about your business?</h2>
-            <div class="sub">Get your free AI audit.</div></div>
-        <form class="contact-form" action="" method="post" novalidate>
-            <input type="hidden" name="source" value="final-cta" />
-            <div class="gap stretch" style="gap:3px;margin:0 auto 20px;width:60%">
-                <div class="col" style="flex:0 0 calc(50% - 1.5px);gap:3px;min-width:0">
-                    <label class="field"><input type="text" name="name" placeholder=" " autocomplete="name" required /><span class="flabel">Your name</span></label>
-                    <label class="field"><input type="tel" name="phone" placeholder=" " autocomplete="tel" required /><span class="flabel">Phone number</span></label>
-                </div>
-                <button class="btn btn-lg btn-accent" style="flex:0 0 calc(50% - 1.5px);height:auto;min-width:0" type="submit">GET MY FREE AI AUDIT</button>
+        <!-- карточка как у эксперта: заголовок и подзаголовок слева (.ebody),
+             поля справа (.eform); на мобильном — столбиком -->
+        <div class="expert has-form audit">
+            <div class="ebody">
+                <h2 class="etitle">What does AI say about your business?</h2>
+                <p class="esub">Get your free AI audit.</p>
             </div>
-            <label class="echeck echeck-mid">
-                <input type="checkbox" name="consent" value="1" required />
-                <span class="echecktext">I agree to the processing of my personal data as described in the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-            </label>
-        </form>
+            <!-- Сайт — text, а не url: с novalidate браузер не подсказывает формат,
+                 а «yoursite.com» без схемы не прошло бы проверку. Поле читает php/send.php -->
+            <form class="contact-form eform audit-form" action="" method="post" novalidate>
+                <input type="hidden" name="source" value="final-cta" />
+                <!-- согласие — сам факт отправки: уведомление под кнопкой (.consent);
+                     чекбоксной версии формы (index(old).html) приходит «1» -->
+                <input type="hidden" name="consent" value="notice" />
+                <label class="field"><input type="text" name="website" placeholder=" " autocomplete="url" inputmode="url" required /><span class="flabel">Website URL</span></label>
+                <label class="field"><input type="text" name="name" placeholder=" " autocomplete="name" required /><span class="flabel">Your name</span></label>
+                <label class="field"><input type="email" name="email" placeholder=" " autocomplete="email" /><span class="flabel">E-mail</span></label>
+                <label class="field"><input type="tel" name="phone" placeholder=" " autocomplete="tel" required /><span class="flabel">Phone number</span></label>
+                <button class="btn btn-lg btn-accent btn-block" type="submit">GET MY FREE AI AUDIT</button>
+                <p class="consent">By submitting this form, you acknowledge that your personal data will be processed in accordance with our <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+            </form>
+        </div>
     </section>
 
     <!-- ═════════ 19. LinkedIn ↔ Website ═════════ -->

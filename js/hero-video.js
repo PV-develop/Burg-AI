@@ -22,8 +22,9 @@
     var header = document.querySelector('.site-hd');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* сами ведём воспроизведение: гасим автоплей и ставим на первый кадр */
+    /* сами ведём воспроизведение: гасим автоплей и звук, ставим на первый кадр */
     video.pause();
+    video.muted = true;
     try { video.currentTime = 0; } catch (e) {}
 
     var HINT_PAST = 0.04;   /* доля видеофазы, после которой подсказка «Scroll» гаснет */
@@ -37,17 +38,11 @@
 
     function measure() {
         var rect = section.getBoundingClientRect();
-        var runway = section.offsetHeight - window.innerHeight;
-        /* линейный сценарий из двух фаз одного прилипшего экрана:
-           1) видеофаза (runway минус один экран) — скролл ведёт кадр
-              от «стоит» до «разбил лёд»;
-           2) фаза формы — ровно один экран: сцена прилипла, видео стоит
-              на последнем кадре, по центру всплывает форма; когда секция
-              отлипает, форма уходит вместе с ней и начинается обычный скролл */
-        var videoRunway = Math.max(runway - window.innerHeight, 1);
+        /* один экран сцена прилипла, остальная высота секции — «пробег»,
+           за который скролл ведёт кадр от «стоит» до «разбил лёд» */
+        var videoRunway = Math.max(section.offsetHeight - window.innerHeight, 1);
         videoProgress = clamp(-rect.top / videoRunway);
         section.classList.toggle('is-past', videoProgress > HINT_PAST);
-        section.classList.toggle('form-show', videoProgress >= 1);
 
         /* заголовок улетает от камеры и растворяется в начале видеофазы */
         if (copy) {
@@ -65,7 +60,6 @@
     function apply() {
         if (reduceMotion) return;
         if (!video.duration || video.readyState < 2) return; /* метаданные ещё не пришли */
-        /* кадр ведёт только видеофаза: в фазе формы видео остаётся на последнем кадре */
         var t = videoProgress * (video.duration - 0.05);
         if (Math.abs(video.currentTime - t) > SEEK_EPS) video.currentTime = t;
     }

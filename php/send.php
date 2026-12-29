@@ -3,7 +3,8 @@
 /**
  * Приёмник заявок с форм лендинга. Перенесён из проекта Простора, закомментированный
  * блок отправки в их CRM убран, добавлено поле consent — под GDPR факт согласия
- * нужно уметь показать.
+ * нужно уметь показать. Значение говорит, чем оно было: «1» — чекбокс
+ * (index(old).html), «notice» — уведомление под кнопкой, отправка = согласие.
  *
  * Сейчас заявки пишутся в send.log рядом с этим файлом. Чтобы они уходили ещё и на
  * почту, задайте адрес в переменной окружения LEAD_EMAIL (SetEnv в .htaccess или
@@ -17,16 +18,16 @@ try {
     $name = isset($_POST['name']) ? $_POST['name'] : null;
     $phone = isset($_POST['phone']) ? $_POST['phone'] : null;
     $email = isset($_POST['email']) ? $_POST['email'] : null;
+    $website = isset($_POST['website']) ? $_POST['website'] : null; // сайт клиента для аудита
     $comment = isset($_POST['comment']) ? $_POST['comment'] : null;
-    $url = isset($_POST['url']) ? $_POST['url'] : null;
-    // метка формы: hero-free-ai-audit / consultation-cta / final-cta — без неё
-    // непонятно, какой блок лендинга приносит заявки
+    $url = isset($_POST['url']) ? $_POST['url'] : null; // страница, с которой отправлена форма
+    // метка формы (сейчас только final-cta) — по ней видно, какой блок принёс заявку
     $source = isset($_POST['source']) ? $_POST['source'] : null;
-    $consent = isset($_POST['consent']) ? '1' : '0';
+    $consent = isset($_POST['consent']) ? $_POST['consent'] : '0';
 
     $dt = date('r');
     $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : null;
-    $data = compact('name', 'phone', 'email', 'comment', 'url', 'source', 'consent', 'ip');
+    $data = compact('name', 'phone', 'email', 'website', 'comment', 'url', 'source', 'consent', 'ip');
 
     // __DIR__, а не относительный путь: иначе лог уедет в текущий каталог процесса
     file_put_contents(

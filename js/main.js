@@ -112,8 +112,8 @@ var messageModal = (function () {
 
         formEl.addEventListener('input', function (e) {
             if (e.target.classList) e.target.classList.remove('is-invalid');
-            var lbl = e.target.closest('.echeck');
-            if (lbl) lbl.classList.remove('is-invalid');
+            var box = e.target.closest('.echeck, .field');
+            if (box) box.classList.remove('is-invalid');
         });
 
         formEl.addEventListener('submit', async function (e) {
@@ -124,8 +124,10 @@ var messageModal = (function () {
             formEl.querySelectorAll('input').forEach(function (input) {
                 if (input.checkValidity()) return;
                 if (!invalid) invalid = input;
-                var lbl = input.closest('.echeck');
-                (lbl || input).classList.add('is-invalid');
+                /* подсветка вешается на обёртку (.field или .echeck) — на самом input
+                   её не видно: рамку рисует обёртка */
+                var box = input.closest('.echeck, .field');
+                (box || input).classList.add('is-invalid');
             });
             if (invalid) {
                 invalid.focus({ preventScroll: false });
